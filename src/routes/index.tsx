@@ -52,9 +52,14 @@ function HomePage() {
       {/* Hero: one dark photo panel holding headline, actions and key figures. */}
       <section
         style={{ ["--intro" as string]: intro.playing ? "1.35s" : "0s" }}
-        className="w-full px-2 pt-4 sm:px-3 sm:pt-6"
+        className="relative isolate w-full pt-4 sm:pt-6"
       >
-        <div className="hero-open relative isolate flex min-h-[calc(100svh-9.5rem)] flex-col overflow-hidden rounded-[1.75rem] bg-inverse text-inverse-foreground shadow-soft sm:min-h-[clamp(560px,calc(100svh-8rem),920px)]">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 bottom-[-6rem] -z-10 hidden overflow-hidden 2xl:block">
+          <img src={hero} alt="" className="hero-ambient size-full scale-125 object-cover opacity-45 blur-3xl saturate-150" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,var(--background)_78%)]" />
+        </div>
+        <div className="mx-auto max-w-7xl sm:px-3">
+        <div className="hero-open relative isolate flex min-h-[calc(100svh-9.5rem)] flex-col overflow-hidden mx-3 sm:mx-0 rounded-[2rem] bg-inverse text-inverse-foreground shadow-soft sm:min-h-[clamp(560px,calc(100svh-8rem),920px)]">
           <img
             src={hero}
             alt=""
@@ -64,7 +69,7 @@ function HomePage() {
           />
           <div className="absolute inset-0 -z-10 bg-hero-overlay" />
 
-          <div className="mx-auto flex w-full max-w-[96rem] flex-col items-start gap-2 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-8 lg:px-12">
+          <div className="mx-auto flex w-full max-w-7xl flex-col items-start gap-2 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-8 lg:px-12">
             <span
               style={{ ["--d" as string]: "0ms" }}
               className="animate-rise rounded-full border border-inverse-foreground/20 bg-inverse/35 px-3.5 py-1.5 text-xs font-medium backdrop-blur-md"
@@ -80,7 +85,7 @@ function HomePage() {
             </span>
           </div>
 
-          <div className="mx-auto mt-auto w-full max-w-[96rem] px-5 pb-7 sm:px-8 sm:pb-10 lg:px-12 lg:pb-12">
+          <div className="mx-auto mt-auto w-full max-w-7xl px-5 pb-7 sm:px-8 sm:pb-10 lg:px-12 lg:pb-12">
             <h1
               style={{ ["--d" as string]: "120ms" }}
               className={`animate-rise hero-on-dark max-w-4xl font-display font-semibold ${
@@ -136,6 +141,7 @@ function HomePage() {
             ))}
           </dl>
         </div>
+      </div>
       </section>
 
       {/* Services */}

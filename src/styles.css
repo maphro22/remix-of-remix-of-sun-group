@@ -220,6 +220,8 @@
   animation-delay: calc(var(--intro, 0s) - .2s), calc(var(--intro, 0s) + 1.6s);
 }
 @utility hero-line { animation: hero-line 1.2s cubic-bezier(.65,0,.25,1) both; animation-delay: calc(var(--intro, 0s) + .7s); }
+@keyframes ambient-in { from { opacity: 0; } to { opacity: .45; } }
+@utility hero-ambient { animation: ambient-in 1.6s ease both; animation-delay: calc(var(--intro, 0s) + .2s); }
 @utility hero-on-dark { text-shadow: 0 2px 24px oklch(0.16 0.01 8 / 0.45); }
 
 /* While the intro plays, the header logo waits for the flying mark to land. */
