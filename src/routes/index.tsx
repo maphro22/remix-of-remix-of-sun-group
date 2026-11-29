@@ -57,8 +57,8 @@ function HomePage() {
         <div aria-hidden className="hero-ambient-veil pointer-events-none absolute inset-x-0 top-0 bottom-[-6rem] -z-10 hidden overflow-hidden lg:block">
           <img src={hero} alt="" className="hero-ambient size-full scale-125 object-cover opacity-45 blur-3xl saturate-150" />
         </div>
-        <div className="mx-auto max-w-7xl sm:px-3 lg:px-5 xl:px-6">
-        <div className="hero-open relative isolate flex min-h-[calc(100svh-9.5rem)] flex-col overflow-hidden mx-3 sm:mx-0 lg:mx-5 xl:mx-6 rounded-[2rem] bg-inverse text-inverse-foreground shadow-soft sm:min-h-[clamp(560px,calc(100svh-8rem),920px)]">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6">
+        <div className="hero-open relative isolate flex min-h-[calc(100svh-9.5rem)] flex-col overflow-hidden rounded-[2rem] bg-inverse text-inverse-foreground shadow-soft sm:min-h-[clamp(560px,calc(100svh-8rem),920px)]">
           <img
             src={hero}
             alt=""
