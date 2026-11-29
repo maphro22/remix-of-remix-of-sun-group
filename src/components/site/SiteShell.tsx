@@ -54,7 +54,7 @@ export function SiteShell({ lang, current, children }: { lang: Lang; current: Si
     });
 
   return (
-    <div dir={dirOf(lang)} lang={lang} className="min-h-screen overflow-hidden bg-background font-sans text-foreground">
+    <div dir={dirOf(lang)} lang={lang} className="min-h-screen overflow-x-clip bg-background font-sans text-foreground">
       <header className="mx-auto max-w-7xl px-6 pt-6">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 sm:flex sm:justify-between">
           <Link to="/" search={langSearch(lang)} aria-label={t.brand} className="min-w-0">

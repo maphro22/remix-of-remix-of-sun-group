@@ -148,7 +148,17 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+  }
+
   body {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
@@ -216,6 +226,7 @@
 body:has(.intro-overlay) [data-brand-mark="header"] { animation: mark-land .15s linear 1.72s both; }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .animate-rise, .hero-open, .hero-photo, .hero-line, [data-brand-mark] { animation: none !important; }
   .intro-overlay { display: none; }
 }

@@ -52,9 +52,9 @@ function HomePage() {
       {/* Hero: one dark photo panel holding headline, actions and key figures. */}
       <section
         style={{ ["--intro" as string]: intro.playing ? "1.35s" : "0s" }}
-        className="mx-auto max-w-7xl px-3 pt-4 sm:px-6 sm:pt-6"
+        className="w-full px-2 pt-4 sm:px-3 sm:pt-6"
       >
-        <div className="hero-open relative isolate flex min-h-[calc(100svh-9.5rem)] flex-col overflow-hidden rounded-[2rem] bg-inverse text-inverse-foreground shadow-soft sm:min-h-[clamp(560px,calc(100svh-8rem),800px)]">
+        <div className="hero-open relative isolate flex min-h-[calc(100svh-9.5rem)] flex-col overflow-hidden rounded-[1.75rem] bg-inverse text-inverse-foreground shadow-soft sm:min-h-[clamp(560px,calc(100svh-8rem),920px)]">
           <img
             src={hero}
             alt=""
@@ -64,7 +64,7 @@ function HomePage() {
           />
           <div className="absolute inset-0 -z-10 bg-hero-overlay" />
 
-          <div className="flex flex-col items-start gap-2 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-8 lg:px-12">
+          <div className="mx-auto flex w-full max-w-[96rem] flex-col items-start gap-2 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-8 lg:px-12">
             <span
               style={{ ["--d" as string]: "0ms" }}
               className="animate-rise rounded-full border border-inverse-foreground/20 bg-inverse/35 px-3.5 py-1.5 text-xs font-medium backdrop-blur-md"
@@ -80,7 +80,7 @@ function HomePage() {
             </span>
           </div>
 
-          <div className="mt-auto px-5 pb-7 sm:px-8 sm:pb-10 lg:px-12 lg:pb-12">
+          <div className="mx-auto mt-auto w-full max-w-[96rem] px-5 pb-7 sm:px-8 sm:pb-10 lg:px-12 lg:pb-12">
             <h1
               style={{ ["--d" as string]: "120ms" }}
               className={`animate-rise hero-on-dark max-w-4xl font-display font-semibold ${
