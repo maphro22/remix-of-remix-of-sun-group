@@ -54,12 +54,11 @@ function HomePage() {
         style={{ ["--intro" as string]: intro.playing ? "1.35s" : "0s" }}
         className="relative isolate w-full pt-4 sm:pt-6"
       >
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 bottom-[-6rem] -z-10 hidden overflow-hidden 2xl:block">
+        <div aria-hidden className="hero-ambient-veil pointer-events-none absolute inset-x-0 top-0 bottom-[-6rem] -z-10 hidden overflow-hidden lg:block">
           <img src={hero} alt="" className="hero-ambient size-full scale-125 object-cover opacity-45 blur-3xl saturate-150" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,var(--background)_78%)]" />
         </div>
-        <div className="mx-auto max-w-7xl sm:px-3">
-        <div className="hero-open relative isolate flex min-h-[calc(100svh-9.5rem)] flex-col overflow-hidden mx-3 sm:mx-0 rounded-[2rem] bg-inverse text-inverse-foreground shadow-soft sm:min-h-[clamp(560px,calc(100svh-8rem),920px)]">
+        <div className="mx-auto max-w-7xl sm:px-3 lg:px-5 xl:px-6">
+        <div className="hero-open relative isolate flex min-h-[calc(100svh-9.5rem)] flex-col overflow-hidden mx-3 sm:mx-0 lg:mx-5 xl:mx-6 rounded-[2rem] bg-inverse text-inverse-foreground shadow-soft sm:min-h-[clamp(560px,calc(100svh-8rem),920px)]">
           <img
             src={hero}
             alt=""
