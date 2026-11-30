@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/vazirmatn";
 
 @custom-variant dark (&:is(.dark *));
 /* Follow the nearest dir attribute, so English (LTR) sections inside the RTL document flip correctly. */
@@ -67,8 +68,8 @@
 }
 
 :root {
-  --font-body: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Vazirmatn Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Vazirmatn Variable", ui-sans-serif, system-ui, sans-serif;
   --radius: 1.5rem;
   --background: oklch(0.972 0.002 68);
   --foreground: oklch(0.235 0 0);
