@@ -285,8 +285,8 @@ const fa = {
     {
       city: "دفتر تهران",
       address: "خیابان بهشتی، بعد از چهارراه کاووسی‌فر، پلاک ۱۹۳، طبقه ۶، واحد ۲۰",
-      phone: "+98 912 527 7838",
-      tel: "+989125277838",
+      phone: "+98 991 886 9816",
+      tel: "+989918869816",
       hours: "شنبه تا چهارشنبه ۹ تا ۱۷ · پنجشنبه ۹ تا ۱۳",
     },
     {
@@ -756,8 +756,8 @@ const en: Copy = {
     {
       city: "Tehran office",
       address: "No. 193, 6th floor, Unit 20, Beheshti St., after Kavousifar junction",
-      phone: "+98 912 527 7838",
-      tel: "+989125277838",
+      phone: "+98 991 886 9816",
+      tel: "+989918869816",
       hours: "Sat–Wed 9:00–17:00 · Thu 9:00–13:00",
     },
     {

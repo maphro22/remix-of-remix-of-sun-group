@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { isValidPhone, normalizePhone, whatsappLink } from "@/lib/inquiry";
 import { isOfficeOpen, officeSchedules } from "@/lib/office-hours";
+import { content } from "@/lib/sungroup-content";
 
 const [tehran, guangzhou] = officeSchedules;
 
@@ -36,5 +37,20 @@ describe("inquiry phone", () => {
 
   it("builds a WhatsApp link to the office number", () => {
     expect(whatsappLink("+989125277838", "سلام")).toBe("https://wa.me/989125277838?text=%D8%B3%D9%84%D8%A7%D9%85");
+  });
+});
+
+describe("Tehran office contact number", () => {
+  it("carries the new Tehran number in both languages", () => {
+    expect(content.fa.offices[0]!.tel).toBe("+989918869816");
+    expect(content.en.offices[0]!.tel).toBe("+989918869816");
+    expect(content.fa.offices[0]!.phone).toBe("+98 991 886 9816");
+    expect(content.en.offices[0]!.phone).toBe("+98 991 886 9816");
+  });
+
+  it("opens WhatsApp on the new Tehran number", () => {
+    expect(whatsappLink(content.fa.offices[0]!.tel, "سلام")).toBe(
+      "https://wa.me/989918869816?text=%D8%B3%D9%84%D8%A7%D9%85",
+    );
   });
 });
