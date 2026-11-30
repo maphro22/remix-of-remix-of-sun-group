@@ -17,6 +17,17 @@ const fa = {
   /** Compact labels for the one-row phone menu (same order as nav). */
   navShort: ["خدمات", "شرکت‌ها", "درباره ما", "تماس", "اخبار"],
   langSwitch: "English",
+  /** Labels for the sticky bottom navigation bar shown on phones. */
+  mobileNav: {
+    bar: "ناوبری اصلی",
+    services: "خدمات",
+    news: "اخبار",
+    inquiry: "استعلام",
+    call: "تماس",
+    more: "بیشتر",
+    moreTitle: "همه بخش‌ها",
+    close: "بستن",
+  },
   hero: {
     eyebrow: "هلدینگ بازرگانی آفتاب · از سال ۲۰۰۳",
     title: "پل مطمئن تجارت میان ایران و چین",
@@ -488,6 +499,16 @@ const en: Copy = {
   nav: ["Services", "Group companies", "About", "Contact", "News & guides"],
   navShort: ["Services", "Group", "About", "Contact", "News"],
   langSwitch: "فارسی",
+  mobileNav: {
+    bar: "Main navigation",
+    services: "Services",
+    news: "News",
+    inquiry: "Inquiry",
+    call: "Call",
+    more: "More",
+    moreTitle: "All sections",
+    close: "Close",
+  },
   hero: {
     eyebrow: "Sun Group Holding · Since 2003",
     title: "A trusted bridge for trade between Iran and China",

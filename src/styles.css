@@ -144,6 +144,11 @@
   box-shadow: var(--shadow-soft);
 }
 
+/* Bottom padding that clears the iPhone home indicator for the sticky phone tab bar. */
+@utility pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
