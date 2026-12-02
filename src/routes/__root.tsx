@@ -106,8 +106,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootShell({ children }: { children: ReactNode }) {
   // Page language follows ?lang=en so search engines read the right language for each URL.
   const lang = useRouterState({ select: (s) => ((s.location.search as { lang?: string }).lang === "en" ? "en" : "fa") });
+  // An article page always speaks its own language, whatever the URL says.
+  const articleLang = useRouterState({
+    select: (s) => {
+      const m = s.matches.find((x) => x.routeId === "/insights/$slug");
+      return (m?.loaderData as { lang?: string } | undefined)?.lang;
+    },
+  });
+  const pageLang = articleLang === "en" ? "en" : articleLang === "fa" ? "fa" : lang;
   return (
-    <html lang={lang} dir={lang === "en" ? "ltr" : "rtl"}>
+    <html lang={pageLang} dir={pageLang === "en" ? "ltr" : "rtl"}>
       <head>
         <HeadContent />
       </head>

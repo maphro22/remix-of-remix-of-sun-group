@@ -1,5 +1,5 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Instagram } from "lucide-react";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { ArrowRight, Instagram, Languages } from "lucide-react";
 import { SiteShell, langSearch } from "@/components/site/SiteShell";
 import { getArticle } from "@/lib/articles.functions";
 import { breadcrumbJsonLd, jsonLdScript, OG_LOCALE, ORG_ID, pageUrl } from "@/lib/seo";
@@ -8,9 +8,13 @@ import { content, parseLang, type Lang } from "@/lib/sungroup-content";
 export const Route = createFileRoute("/insights/$slug")({
   staticData: { sitemap: true },
   validateSearch: parseLang,
-  loader: async ({ params }) => {
+  loaderDeps: ({ search }) => ({ lang: search.lang }),
+  loader: async ({ params, deps }) => {
     const a = await getArticle({ data: { slug: params.slug } });
     if (!a) throw notFound();
+    // The article decides the page language: fix a missing or wrong ?lang.
+    const want = a.lang === "en" ? "en" : undefined;
+    if (deps.lang !== want) throw redirect({ to: "/insights/$slug", params, search: want ? { lang: "en" } : {}, replace: true });
     return a;
   },
   head: ({ loaderData: a }) => {
@@ -35,7 +39,18 @@ export const Route = createFileRoute("/insights/$slug")({
         { name: "twitter:title", content: a.title },
         { name: "twitter:description", content: a.excerpt },
       ],
-      links: [{ rel: "canonical", href: url }],
+      links: [
+        { rel: "canonical", href: url },
+        { rel: "alternate", hrefLang: lang, href: url },
+        ...(a.translation
+          ? [{ rel: "alternate", hrefLang: a.translation.lang, href: pageUrl(`/insights/${encodeURIComponent(a.translation.slug)}`, a.translation.lang) }]
+          : []),
+        {
+          rel: "alternate",
+          hrefLang: "x-default",
+          href: lang === "fa" || !a.translation ? url : pageUrl(`/insights/${encodeURIComponent(a.translation.slug)}`, "fa"),
+        },
+      ],
       scripts: [
         jsonLdScript({
           "@context": "https://schema.org",
@@ -68,15 +83,42 @@ export const Route = createFileRoute("/insights/$slug")({
 
 function ArticlePage() {
   const a = Route.useLoaderData();
-  const lang = Route.useSearch().lang ?? "fa";
+  const lang: Lang = a.lang === "en" ? "en" : "fa";
   const t = content[lang];
+  const alt = a.translation;
   return (
-    <SiteShell lang={lang} current="/insights">
+    <SiteShell lang={lang} current="/insights" altArticle={alt?.slug ?? null}>
       <article className="mx-auto max-w-3xl px-6 py-12">
         <Link to="/insights" search={langSearch(lang)} className="text-sm text-primary">{t.insights.back}</Link>
         <p className="mt-6 text-sm font-semibold text-primary">{t.insights.categories[a.category]}</p>
         <h1 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">{a.title}</h1>
         <p className="mt-4 text-lg text-muted-foreground">{a.excerpt}</p>
+        {alt && (
+          <aside
+            lang={alt.lang}
+            dir={alt.lang === "en" ? "ltr" : "rtl"}
+            className="mt-6 flex flex-col gap-4 rounded-3xl border border-border bg-secondary/60 p-5 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="flex min-w-0 items-start gap-3">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-card text-primary">
+                <Languages className="size-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm text-muted-foreground">{t.insights.altTitle}</p>
+                <p className="mt-1 font-semibold">{alt.title}</p>
+              </div>
+            </div>
+            <Link
+              to="/insights/$slug"
+              params={{ slug: alt.slug }}
+              search={langSearch(alt.lang)}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+            >
+              {t.insights.altCta}
+              <ArrowRight className="size-4 rtl:rotate-180" />
+            </Link>
+          </aside>
+        )}
         {a.coverUrl && <img src={a.coverUrl} alt="" className="mt-8 w-full rounded-3xl object-cover" />}
         <div className="mt-8 space-y-4 leading-loose">
           {a.body.split("\n").filter(Boolean).map((p, i) => <p key={i}>{p}</p>)}

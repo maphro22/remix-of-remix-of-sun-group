@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
+import { twinSlugs } from "@/lib/article-slug";
 import { publicClient } from "@/lib/supabase-public";
 
 export type ArticleCategory = "guide" | "news" | "market";
@@ -55,5 +56,11 @@ export const getArticle = createServerFn({ method: "GET" })
     const { data: row, error } = await publicClient().from("articles").select("*").eq("status", "published").eq("slug", data.slug).maybeSingle();
     if (error) throw new Error("Could not load article");
     if (!row) return null;
-    return toPublic([row])[0] ?? null;
+    const article = toPublic([row])[0]!;
+    // The same article in the other language, found by the slug pairing rule.
+    const other = row.lang === "en" ? "fa" : "en";
+    const candidates = twinSlugs(row.slug, row.lang);
+    const { data: twins } = await publicClient().from("articles").select("slug, title").eq("status", "published").eq("lang", other).in("slug", candidates);
+    const twin = candidates.map((s) => twins?.find((t) => t.slug === s)).find(Boolean);
+    return { ...article, translation: twin ? { slug: twin.slug, title: twin.title, lang: other as "fa" | "en" } : null };
   });

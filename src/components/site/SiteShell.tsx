@@ -21,7 +21,18 @@ const navTargets = [
 ] as const;
 
 /** Shared header + footer for every page of the site. */
-export function SiteShell({ lang, current, children }: { lang: Lang; current: SitePath; children: ReactNode }) {
+export function SiteShell({
+  lang,
+  current,
+  children,
+  altArticle,
+}: {
+  lang: Lang;
+  current: SitePath;
+  children: ReactNode;
+  /** On an article page: slug of the same article in the other language, so the toggle opens it. */
+  altArticle?: string | null;
+}) {
   const t = content[lang];
   const other: Lang = lang === "fa" ? "en" : "fa";
   // Team-area pages keep the header only: the phone tab bar is for public sections.
@@ -85,7 +96,9 @@ export function SiteShell({ lang, current, children }: { lang: Lang; current: Si
               <span className="hidden xl:inline">{t.footerLinks.track}</span>
             </Link>
             <Link
-              to={current}
+              {...(altArticle
+                ? { to: "/insights/$slug" as const, params: { slug: altArticle } }
+                : { to: current })}
               search={langSearch(other)}
               className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-2.5 text-sm font-medium transition-colors hover:bg-secondary"
             >

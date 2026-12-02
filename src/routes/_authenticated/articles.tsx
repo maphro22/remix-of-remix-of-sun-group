@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { cleanSlug } from "@/lib/article-slug";
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { SiteShell } from "@/components/site/SiteShell";
@@ -97,7 +98,7 @@ function ArticlesEditor({ lang }: { lang: Lang }) {
       coverLink = signed.data.signedUrl;
     }
     const { id, ...rest } = form;
-    const payload = { ...rest, cover_link: coverLink, slug: rest.slug.trim().toLowerCase(), instagram_url: rest.instagram_url || null, cover_url: cover, author_id: access.userId };
+    const payload = { ...rest, cover_link: coverLink, slug: cleanSlug(rest.slug), instagram_url: rest.instagram_url || null, cover_url: cover, author_id: access.userId };
     const res = id ? await supabase.from("articles").update(payload).eq("id", id) : await supabase.from("articles").insert(payload);
     setBusy(false);
     if (res.error) return setError(res.error.code === "23505" ? t.slugTaken : t.error);
@@ -120,7 +121,7 @@ function ArticlesEditor({ lang }: { lang: Lang }) {
           <div className="mt-8 space-y-4 rounded-3xl bg-card p-6">
             <h2 className="text-xl font-semibold">{form.id ? t.editTitle : t.newTitle}</h2>
             <label className="block text-sm">{t.title}<input className={field} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></label>
-            <label className="block text-sm">{t.slug}<input dir="ltr" className={field} value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.replace(/[^a-zA-Z0-9-]/g, "-") })} /></label>
+            <label className="block text-sm">{t.slug}<input dir="ltr" className={field} value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.replace(/[^a-zA-Z0-9-]/g, "-").toLowerCase() })} /></label>
             <label className="block text-sm">{t.excerpt}<textarea rows={2} className={field} value={form.excerpt} onChange={(e) => setForm({ ...form, excerpt: e.target.value })} /></label>
             <label className="block text-sm">{t.body}<textarea rows={10} className={field} value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} /></label>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -132,7 +133,7 @@ function ArticlesEditor({ lang }: { lang: Lang }) {
             <label className="block text-sm">{t.cover}<input type="file" accept="image/*" className={field} onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></label>
             {error && <p className="text-sm text-destructive">{error}</p>}
             <div className="flex gap-2">
-              <button type="button" disabled={busy || !form.title || !form.slug} onClick={() => void save()} className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50">{busy ? t.saving : t.save}</button>
+              <button type="button" disabled={busy || !form.title || !cleanSlug(form.slug)} onClick={() => void save()} className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50">{busy ? t.saving : t.save}</button>
               <button type="button" onClick={() => setForm(null)} className="rounded-full border border-border px-5 py-2 text-sm">{t.cancel}</button>
             </div>
           </div>
