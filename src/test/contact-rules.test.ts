@@ -41,15 +41,15 @@ describe("inquiry phone", () => {
 });
 
 describe("Tehran office contact number", () => {
-  it("carries the new Tehran number in both languages", () => {
-    expect(content.fa.offices[0]!.tel).toBe("+989918869816");
-    expect(content.en.offices[0]!.tel).toBe("+989918869816");
-    expect(content.fa.offices[0]!.phone).toBe("+98 991 886 9816");
-    expect(content.en.offices[0]!.phone).toBe("+98 991 886 9816");
+  it("shows and calls the original Tehran number in both languages", () => {
+    for (const l of ["fa", "en"] as const) {
+      expect(content[l].offices[0]!.tel).toBe("+989125277838");
+      expect(content[l].offices[0]!.phone).toBe("+98 912 527 7838");
+    }
   });
 
   it("opens WhatsApp on the new Tehran number", () => {
-    expect(whatsappLink(content.fa.offices[0]!.tel, "سلام")).toBe(
+    expect(whatsappLink(content.fa.offices[0]!.whatsapp!, "سلام")).toBe(
       "https://wa.me/989918869816?text=%D8%B3%D9%84%D8%A7%D9%85",
     );
   });

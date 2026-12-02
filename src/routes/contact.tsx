@@ -61,7 +61,7 @@ function ContactPage() {
 
         {/* The ticket rises out of the photo; the side column stays below it. */}
         <div className="relative -mt-14 grid items-start gap-6 px-3 sm:-mt-24 sm:px-6 lg:-mt-36 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:px-10">
-          <InquiryWizard lang={lang} whatsappTel={tehran.tel} callTel={tehran.tel} />
+          <InquiryWizard lang={lang} whatsappTel={tehran.whatsapp ?? tehran.tel} callTel={tehran.tel} />
 
           <aside className="grid gap-5 lg:mt-44">
             <div className="rounded-[2rem] bg-inverse p-6 text-inverse-foreground sm:p-8">
