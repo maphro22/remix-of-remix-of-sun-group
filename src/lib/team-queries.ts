@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+import { sameOriginStorageUrl } from "@/lib/backend-transport";
 
 /** Who is signed in and what they may do. Roles are read from the protected roles table. */
 export const accessQuery = queryOptions({
@@ -52,7 +53,7 @@ export const inquiryFilesQuery = (inquiryId: string) =>
       if (!paths.length) return [];
       const { data: signed, error: signError } = await bucket.createSignedUrls(paths, 60 * 60);
       if (signError) throw signError;
-      return (signed ?? []).filter((s) => s.signedUrl).map((s) => ({ path: s.path ?? "", url: s.signedUrl }));
+      return (signed ?? []).filter((s) => s.signedUrl).map((s) => ({ path: s.path ?? "", url: sameOriginStorageUrl(s.signedUrl) }));
     },
   });
 

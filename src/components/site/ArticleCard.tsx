@@ -20,7 +20,7 @@ export function ArticleCard({ lang, a, featured = false }: { lang: Lang; a: Publ
     >
       <div className={cn("relative aspect-[4/3] overflow-hidden bg-inverse", featured && "md:aspect-auto md:w-3/5")}>
         {a.coverUrl ? (
-          <img src={a.coverUrl} alt="" loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <img src={a.coverUrl.replace("width=1200", "width=600")} alt="" loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
         ) : (
           <div className="grid size-full place-items-center text-inverse-foreground/40">
             <Newspaper className="size-12" />

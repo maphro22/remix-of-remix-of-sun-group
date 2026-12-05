@@ -25,8 +25,10 @@ import { Route as TrackRouteImport } from './routes/track'
 import { Route as AuthenticatedArticlesRouteImport } from './routes/_authenticated/articles'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
+import { Route as BackendSplatRouteImport } from './routes/backend/$'
 import { Route as InsightsIndexRouteImport } from './routes/insights/index'
 import { Route as InsightsSlugRouteImport } from './routes/insights/$slug'
+import { Route as MediaArticlesSlugRouteImport } from './routes/media/articles/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -107,6 +109,11 @@ const AuthenticatedTeamRoute = AuthenticatedTeamRouteImport.update({
   path: '/team',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const BackendSplatRoute = BackendSplatRouteImport.update({
+  id: '/backend/$',
+  path: '/backend/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
   id: '/insights/',
   path: '/insights/',
@@ -115,6 +122,11 @@ const InsightsIndexRoute = InsightsIndexRouteImport.update({
 const InsightsSlugRoute = InsightsSlugRouteImport.update({
   id: '/insights/$slug',
   path: '/insights/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaArticlesSlugRoute = MediaArticlesSlugRouteImport.update({
+  id: '/media/articles/$slug',
+  path: '/media/articles/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -134,8 +146,10 @@ export interface FileRoutesByFullPath {
   '/articles': typeof AuthenticatedArticlesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/team': typeof AuthenticatedTeamRoute
+  '/backend/$': typeof BackendSplatRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/insights/': typeof InsightsIndexRoute
+  '/media/articles/$slug': typeof MediaArticlesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -153,8 +167,10 @@ export interface FileRoutesByTo {
   '/articles': typeof AuthenticatedArticlesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/team': typeof AuthenticatedTeamRoute
+  '/backend/$': typeof BackendSplatRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/insights': typeof InsightsIndexRoute
+  '/media/articles/$slug': typeof MediaArticlesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -174,8 +190,10 @@ export interface FileRoutesById {
   '/_authenticated/articles': typeof AuthenticatedArticlesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/team': typeof AuthenticatedTeamRoute
+  '/backend/$': typeof BackendSplatRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/insights/': typeof InsightsIndexRoute
+  '/media/articles/$slug': typeof MediaArticlesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -195,8 +213,10 @@ export interface FileRouteTypes {
     | '/articles'
     | '/dashboard'
     | '/team'
+    | '/backend/$'
     | '/insights/$slug'
     | '/insights/'
+    | '/media/articles/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -214,8 +234,10 @@ export interface FileRouteTypes {
     | '/articles'
     | '/dashboard'
     | '/team'
+    | '/backend/$'
     | '/insights/$slug'
     | '/insights'
+    | '/media/articles/$slug'
   id:
     | '__root__'
     | '/'
@@ -234,8 +256,10 @@ export interface FileRouteTypes {
     | '/_authenticated/articles'
     | '/_authenticated/dashboard'
     | '/_authenticated/team'
+    | '/backend/$'
     | '/insights/$slug'
     | '/insights/'
+    | '/media/articles/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -252,8 +276,10 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SunRoute: typeof SunRoute
   TrackRoute: typeof TrackRoute
+  BackendSplatRoute: typeof BackendSplatRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
+  MediaArticlesSlugRoute: typeof MediaArticlesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -370,6 +396,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTeamRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/backend/$': {
+      id: '/backend/$'
+      path: '/backend/$'
+      fullPath: '/backend/$'
+      preLoaderRoute: typeof BackendSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/insights/': {
       id: '/insights/'
       path: '/insights'
@@ -382,6 +415,13 @@ declare module '@tanstack/react-router' {
       path: '/insights/$slug'
       fullPath: '/insights/$slug'
       preLoaderRoute: typeof InsightsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media/articles/$slug': {
+      id: '/media/articles/$slug'
+      path: '/media/articles/$slug'
+      fullPath: '/media/articles/$slug'
+      preLoaderRoute: typeof MediaArticlesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -416,8 +456,10 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SunRoute: SunRoute,
   TrackRoute: TrackRoute,
+  BackendSplatRoute: BackendSplatRoute,
   InsightsSlugRoute: InsightsSlugRoute,
   InsightsIndexRoute: InsightsIndexRoute,
+  MediaArticlesSlugRoute: MediaArticlesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

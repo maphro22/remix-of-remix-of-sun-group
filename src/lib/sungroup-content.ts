@@ -397,6 +397,7 @@ const fa = {
     checkEmail: "لینک تأیید به ایمیل‌تان فرستاده شد. بعد از تأیید، از همین صفحه وارد شوید.",
     errors: {
       signIn: "ورود انجام نشد. ایمیل و رمز عبور را بررسی کنید.",
+      connection: "ارتباط با سرور برقرار نشد. این خطا به معنی اشتباه بودن رمز نیست؛ کمی بعد دوباره تلاش کنید.",
       signUp: "ساخت حساب انجام نشد. شاید این ایمیل قبلاً ثبت شده باشد.",
       password: "رمز عبور حداقل ۸ کاراکتر باشد.",
       name: "نام خود را وارد کنید.",
@@ -881,6 +882,7 @@ const en: Copy = {
     checkEmail: "We sent a confirmation link to your email. After confirming, sign in here.",
     errors: {
       signIn: "Sign-in failed. Check your email and password.",
+      connection: "Could not connect to the server. This does not mean your password is wrong; please try again shortly.",
       signUp: "Couldn't create the account. This email may already be registered.",
       password: "Password must be at least 8 characters.",
       name: "Enter your name.",

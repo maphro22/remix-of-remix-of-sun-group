@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 import { twinSlugs } from "@/lib/article-slug";
 import { publicClient } from "@/lib/supabase-public";
+import { articleCoverUrl } from "@/lib/article-media";
 
 export type ArticleCategory = "guide" | "news" | "market";
 export type PublicArticle = {
@@ -29,7 +30,7 @@ function toPublic(rows: Row[]): PublicArticle[] {
     title: r.title,
     excerpt: r.excerpt,
     body: r.body,
-    coverUrl: r.cover_url ? (r.cover_link ?? null) : null,
+    coverUrl: r.cover_url && r.cover_link ? articleCoverUrl(r.slug, r.updated_at) : null,
     instagramUrl: r.instagram_url,
     publishedAt: r.published_at,
     updatedAt: r.updated_at,
@@ -56,7 +57,8 @@ export const getArticle = createServerFn({ method: "GET" })
     const { data: row, error } = await publicClient().from("articles").select("*").eq("status", "published").eq("slug", data.slug).maybeSingle();
     if (error) throw new Error("Could not load article");
     if (!row) return null;
-    const article = toPublic([row])[0]!;
+    const article = toPublic([row])[0];
+    if (!article) return null;
     // The same article in the other language, found by the slug pairing rule.
     const other = row.lang === "en" ? "fa" : "en";
     const candidates = twinSlugs(row.slug, row.lang);

@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { content, parseLang } from "@/lib/sungroup-content";
 import { cn } from "@/lib/utils";
+import { authErrorKind } from "@/lib/backend-transport";
 
 export const Route = createFileRoute("/auth")({
   staticData: { sitemap: false },
@@ -71,7 +72,7 @@ function AuthPage() {
     try {
       if (mode === "in") {
         const { error: err } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-        if (err) setError(a.errors.signIn);
+        if (err) setError(authErrorKind(err) === "connection" ? a.errors.connection : authErrorKind(err) === "credentials" ? a.errors.signIn : a.errors.oauth);
         else await toDashboard();
       } else {
         const { data, error: err } = await supabase.auth.signUp({
@@ -79,13 +80,15 @@ function AuthPage() {
           password,
           options: { emailRedirectTo: `${window.location.origin}/auth`, data: { full_name: name.trim() } },
         });
-        if (err) setError(a.errors.signUp);
+        if (err) setError(authErrorKind(err) === "connection" ? a.errors.connection : a.errors.signUp);
         else if (data.session) await toDashboard();
         else {
           setNotice(a.checkEmail);
           setMode("in");
         }
       }
+    } catch {
+      setError(a.errors.connection);
     } finally {
       setBusy(false);
     }

@@ -119,7 +119,7 @@ function ArticlePage() {
             </Link>
           </aside>
         )}
-        {a.coverUrl && <img src={a.coverUrl} alt="" className="mt-8 w-full rounded-3xl object-cover" />}
+        {a.coverUrl && <img src={a.coverUrl} alt="" decoding="async" className="mt-8 w-full rounded-3xl object-cover" />}
         <div className="mt-8 space-y-4 leading-loose">
           {a.body.split("\n").filter(Boolean).map((p, i) => <p key={i}>{p}</p>)}
         </div>
