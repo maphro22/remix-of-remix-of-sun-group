@@ -8,6 +8,8 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { content, parseLang, type Lang } from "@/lib/sungroup-content";
 import { accessQuery } from "@/lib/team-queries";
+import { storageSourceUrl } from "@/lib/backend-transport";
+import { prepareArticleCover } from "@/lib/article-upload";
 
 type Article = Tables<"articles">;
 const allArticlesQuery = queryOptions({
@@ -79,8 +81,9 @@ function ArticlesEditor({ lang }: { lang: Lang }) {
     setBusy(true); setError(null);
     let cover = form.cover_url;
     if (file) {
-      const path = `${crypto.randomUUID()}-${file.name.replace(/[^\w.-]/g, "")}`;
-      const up = await supabase.storage.from("article-covers").upload(path, file, { contentType: file.type });
+      const optimizedFile = await prepareArticleCover(file);
+      const path = `${crypto.randomUUID()}-${optimizedFile.name.replace(/[^\w.-]/g, "")}`;
+      const up = await supabase.storage.from("article-covers").upload(path, optimizedFile, { contentType: optimizedFile.type });
       if (up.error) {
         setBusy(false);
         return setError(t.coverError);
@@ -95,7 +98,7 @@ function ArticlesEditor({ lang }: { lang: Lang }) {
         setBusy(false);
         return setError(t.coverError);
       }
-      coverLink = signed.data.signedUrl;
+      coverLink = storageSourceUrl(signed.data.signedUrl);
     }
     const { id, ...rest } = form;
     const payload = { ...rest, cover_link: coverLink, slug: cleanSlug(rest.slug), instagram_url: rest.instagram_url || null, cover_url: cover, author_id: access.userId };

@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { FILE_RULES, checkFiles, isValidPhone, normalizePhone, safeFileName } from "@/lib/inquiry";
-import { publicClient } from "@/lib/supabase-public";
 
 // Limits (5 inquiries per phone per hour, file count) are also enforced in the database.
 
@@ -29,6 +28,7 @@ export type SubmitInquiryInput = z.infer<typeof submitSchema>;
 export const submitInquiry = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => submitSchema.parse(input))
   .handler(async ({ data }) => {
+    const { publicClient } = await import("@/lib/supabase-public");
     const { data: rows, error } = await publicClient().rpc("submit_inquiry", {
       _lang: data.lang,
       _service: data.service,
@@ -62,6 +62,7 @@ const trackSchema = z.object({
 export const trackInquiry = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => trackSchema.parse(input))
   .handler(async ({ data }) => {
+    const { publicClient } = await import("@/lib/supabase-public");
     const { data: rows, error } = await publicClient().rpc("track_inquiry", { _code: data.code, _phone: normalizePhone(data.phone) });
     if (error) throw new Error("Could not look up the inquiry");
     const row = rows?.[0];

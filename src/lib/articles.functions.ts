@@ -2,7 +2,6 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 import { twinSlugs } from "@/lib/article-slug";
-import { publicClient } from "@/lib/supabase-public";
 import { articleCoverUrl } from "@/lib/article-media";
 
 export type ArticleCategory = "guide" | "news" | "market";
@@ -40,6 +39,7 @@ function toPublic(rows: Row[]): PublicArticle[] {
 export const listArticles = createServerFn({ method: "GET" })
   .inputValidator(z.object({ lang: z.enum(["fa", "en"]), limit: z.number().int().min(1).max(60).default(30) }))
   .handler(async ({ data }) => {
+    const { publicClient } = await import("@/lib/supabase-public");
     const { data: rows, error } = await publicClient()
       .from("articles")
       .select("*")
@@ -54,6 +54,7 @@ export const listArticles = createServerFn({ method: "GET" })
 export const getArticle = createServerFn({ method: "GET" })
   .inputValidator(z.object({ slug: z.string().min(1).max(120) }))
   .handler(async ({ data }) => {
+    const { publicClient } = await import("@/lib/supabase-public");
     const { data: row, error } = await publicClient().from("articles").select("*").eq("status", "published").eq("slug", data.slug).maybeSingle();
     if (error) throw new Error("Could not load article");
     if (!row) return null;

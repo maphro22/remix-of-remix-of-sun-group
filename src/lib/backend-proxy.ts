@@ -1,4 +1,6 @@
 import { BACKEND_PREFIX } from "./backend-transport";
+import { getRequest } from "@tanstack/react-start/server";
+import { INDEPENDENT_BACKEND, usesIndependentBackend } from "./backend-settings";
 
 const AUTH_PATHS = new Set(["token", "user", "logout", "signup", "recover", "verify", "resend", "settings"]);
 const REQUEST_HEADERS = ["authorization", "content-type", "accept", "accept-profile", "content-profile", "prefer", "range", "range-unit", "if-match", "if-none-match", "x-upsert", "x-client-info", "x-supabase-api-version"];
@@ -6,6 +8,9 @@ const RESPONSE_HEADERS = ["content-type", "content-range", "range-unit", "accept
 
 export type BackendConfig = { origin: string; key: string };
 export function backendConfig(): BackendConfig {
+  try {
+    if (usesIndependentBackend(new URL(getRequest().url).hostname)) return INDEPENDENT_BACKEND;
+  } catch { /* Non-request tools use the project's managed public configuration. */ }
   const origin = process.env['SUPABASE_URL'] || import.meta.env['VITE_SUPABASE_URL'];
   const key = process.env['SUPABASE_PUBLISHABLE_KEY'] || import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'];
   if (!origin || !key || key.startsWith("sb_secret_")) throw new Error("Backend public configuration is missing");
@@ -61,7 +66,7 @@ export async function proxyBackend(request: Request, config: BackendConfig, upst
   }
   // Do not forward cookies, caller-supplied API keys, host, or any privileged credentials.
   headers.set("apikey", config.key);
-  if (headers.get("authorization") === `Bearer ${config.key}` && config.key.startsWith("sb_")) headers.delete("authorization");
+  if (headers.get("authorization")?.startsWith("Bearer sb_publishable_")) headers.delete("authorization");
   try {
     const body = request.method === "GET" || request.method === "HEAD" ? undefined : await boundedBody(request);
     const upstream = await upstreamFetch(`${config.origin}${path}${url.search}`, {

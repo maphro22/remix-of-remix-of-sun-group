@@ -53,7 +53,7 @@ export const inquiryFilesQuery = (inquiryId: string) =>
       if (!paths.length) return [];
       const { data: signed, error: signError } = await bucket.createSignedUrls(paths, 60 * 60);
       if (signError) throw signError;
-      return (signed ?? []).filter((s) => s.signedUrl).map((s) => ({ path: s.path ?? "", url: sameOriginStorageUrl(s.signedUrl) }));
+      return (signed ?? []).flatMap((s) => s.signedUrl ? [{ path: s.path ?? "", url: sameOriginStorageUrl(s.signedUrl) }] : []);
     },
   });
 

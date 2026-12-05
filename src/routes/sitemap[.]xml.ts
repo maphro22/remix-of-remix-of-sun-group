@@ -9,13 +9,13 @@ import {
   sitemapXML,
   type SitemapEntry,
 } from "@/lib/sitemap";
-import { publicClient } from "@/lib/supabase-public";
 
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },
   server: {
     handlers: {
       GET: async () => {
+        const { publicClient } = await import("@/lib/supabase-public");
         const router = await getRouterInstance();
         // Every static page exists in Persian (default) and English (?lang=en).
         const entries: SitemapEntry[] = sitemapStaticPaths(router).flatMap(bilingualEntries);

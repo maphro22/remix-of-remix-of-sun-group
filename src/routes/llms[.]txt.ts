@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageUrl, SITE_URL } from "@/lib/seo";
 import { content } from "@/lib/sungroup-content";
-import { publicClient } from "@/lib/supabase-public";
 
 // Plain-text summary of the holding for AI assistants and answer engines (llms.txt convention).
 const pages = [
@@ -19,6 +18,7 @@ export const Route = createFileRoute("/llms.txt")({
   server: {
     handlers: {
       GET: async () => {
+        const { publicClient } = await import("@/lib/supabase-public");
         const en = content.en;
         const fa = content.fa;
         const lines: string[] = [

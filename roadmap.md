@@ -1,6 +1,9 @@
 # SUNGROUP site roadmap
 
-- [ ] Same-origin backend and article images: implement and verify locally; external domain rollout and a real Iran-network sign-in require the owner's deployment and network access
+- [x] Same-origin backend and article images implemented and verified locally with direct backend traffic blocked
+- [x] Independent backend public key received; sungroup.biz selects the independent backend for proxy and server reads without changing the managed preview environment
+- [x] Independent backend article reads and auth service checked through the proxy; new cover uploads compressed and old covers cached with resizing where supported
+- [ ] External domain rollout and real Iran-network admin sign-in — owner's external deployment and Iran-network test required; external hosting configuration is outside the supported publish workflow
 
 - [x] Unify the shared mobile navigation and remove horizontal scrolling across all pages
 - [x] Replace home hero photo with a shipping-related photo
