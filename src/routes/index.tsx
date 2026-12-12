@@ -1,15 +1,16 @@
+import { lazy, Suspense } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Instagram, FileSignature, Globe2, Handshake, MapPin, PackageCheck, SearchCheck, Truck } from "lucide-react";
 import hero from "@/assets/hero-shipping.jpg";
-import { ArticleCard } from "@/components/site/ArticleCard";
-import { ContactBlock } from "@/components/site/ContactBlock";
 import { IntroSplash, useIntroState } from "@/components/site/IntroSplash";
 import { langSearch, SiteShell } from "@/components/site/SiteShell";
 import { listArticles } from "@/lib/articles.functions";
 import { pageHead } from "@/lib/seo";
 import { content, parseLang, type Lang } from "@/lib/sungroup-content";
 
+const ArticleCard = lazy(() => import("@/components/site/ArticleCard").then((m) => ({ default: m.ArticleCard })));
+const ContactBlock = lazy(() => import("@/components/site/ContactBlock").then((m) => ({ default: m.ContactBlock })));
 // The home page must never fail because of the articles block: on error it simply hides.
 const latestArticlesQuery = (lang: Lang) =>
   queryOptions({
@@ -210,9 +211,13 @@ function HomePage() {
         </div>
       </section>
 
-      <LatestArticles lang={lang} />
+      <Suspense fallback={<div className="mx-auto max-w-7xl px-6 pb-16"><div className="h-64 animate-pulse rounded-3xl bg-card" /></div>}>
+        <LatestArticles lang={lang} />
+      </Suspense>
 
-      <ContactBlock lang={lang} />
+      <Suspense fallback={<div className="mx-auto max-w-7xl px-6 pb-16"><div className="h-40 animate-pulse rounded-3xl bg-card" /></div>}>
+        <ContactBlock lang={lang} />
+      </Suspense>
     </SiteShell>
   );
 }
