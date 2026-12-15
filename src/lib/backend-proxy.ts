@@ -58,7 +58,10 @@ export async function proxyBackend(request: Request, config: BackendConfig, upst
   const path = url.pathname.slice(BACKEND_PREFIX.length);
   if (!allowedBackendPath(path)) return failure(404, "not_found", "Unknown backend path");
   const origin = request.headers.get("origin");
-  if ((origin && origin !== url.origin) || request.headers.get("sec-fetch-site") === "cross-site") return failure(403, "cross_origin", "Same-origin requests only");
+  const siteHost = (request.headers.get("x-forwarded-host") || request.headers.get("host") || url.host).split(",")[0]!.trim().toLowerCase();
+  let originHost = "";
+  try { originHost = origin ? new URL(origin).host.toLowerCase() : ""; } catch { originHost = "invalid"; }
+  if ((origin && originHost !== siteHost && origin !== url.origin) || request.headers.get("sec-fetch-site") === "cross-site") return failure(403, "cross_origin", "Same-origin requests only");
   const headers = new Headers();
   for (const name of REQUEST_HEADERS) {
     const value = request.headers.get(name);

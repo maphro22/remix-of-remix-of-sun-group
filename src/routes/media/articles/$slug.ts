@@ -23,9 +23,22 @@ async function handle({ request, params }: { request: Request; params: { slug: s
     const cached = await cache?.match(key).catch(() => undefined);
     if (cached) return request.method === "HEAD" ? new Response(null, { headers: cached.headers }) : cached;
     const image = await fetchArticleCover(source, width);
-    const mime = image.headers.get("content-type") ?? "";
-    if (!image.ok || !/^image\/(jpeg|png|webp|avif|gif)(;|$)/.test(mime)) { await image.body?.cancel(); return fail(image.status === 404 ? 404 : 502); }
-    const response = new Response(image.body, { headers: {
+    let mime = image.headers.get("content-type") ?? "";
+    if (!image.ok) { await image.body?.cancel(); return fail(image.status === 404 ? 404 : 502); }
+    let body: BodyInit | null = image.body;
+    // Files saved with an unusual extension (e.g. .JFI) come back as octet-stream: detect the real type from the first bytes.
+    if (!/^image\//.test(mime)) {
+      const bytes = new Uint8Array(await image.arrayBuffer());
+      const hex = (n: number) => Array.from(bytes.slice(0, n)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      if (hex(3) === "ffd8ff") mime = "image/jpeg";
+      else if (hex(4) === "89504e47") mime = "image/png";
+      else if (hex(4) === "52494646" && new TextDecoder().decode(bytes.slice(8, 12)) === "WEBP") mime = "image/webp";
+      else if (new TextDecoder().decode(bytes.slice(0, 3)) === "GIF") mime = "image/gif";
+      else return fail(502);
+      body = bytes;
+    }
+    if (!/^image\/(jpeg|png|webp|avif|gif)(;|$)/.test(mime)) { await (body instanceof ReadableStream ? body.cancel() : undefined); return fail(502); }
+    const response = new Response(body, { headers: {
       "Content-Type": mime, "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400", "X-Content-Type-Options": "nosniff",
     } });
     if (cache) await cache.put(key, response.clone()).catch(() => undefined);

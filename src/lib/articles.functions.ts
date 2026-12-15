@@ -47,7 +47,7 @@ export const listArticles = createServerFn({ method: "GET" })
       .eq("lang", data.lang)
       .order("published_at", { ascending: false })
       .limit(data.limit);
-    if (error) throw new Error("Could not load articles");
+    if (error) { console.error("listArticles failed:", error); throw new Error("Could not load articles"); }
     return toPublic(rows ?? []);
   });
 

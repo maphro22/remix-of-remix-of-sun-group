@@ -6,5 +6,5 @@ export const INDEPENDENT_BACKEND = {
 
 export function usesIndependentBackend(hostname: string) {
   const host = hostname.toLowerCase();
-  return host === "sungroup.biz" || host === "www.sungroup.biz" || host === "workers.dev" || host.endsWith(".workers.dev");
+  return host === "sungroup.biz" || host.endsWith(".sungroup.biz") || host === "www.sungroup.biz" || host === "workers.dev" || host.endsWith(".workers.dev");
 }
